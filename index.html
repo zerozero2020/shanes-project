@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northern Italy — A Culinary Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-eyebrow">✦ A Culinary Atlas ✦</div>
+  <h1>Northern <em>Italy</em></h1>
+  <div class="header-divider">
+    <div class="line"></div>
+    <div class="ornament">❧</div>
+    <div class="line"></div>
+  </div>
+  <div class="header-sub">Seasonal Ingredients · Historic Dishes · Authentic Recipes</div>
+  <div class="header-meta">
+    <span>8 Regions</span>
+    <span>·</span>
+    <span>4 Seasons</span>
+    <span>·</span>
+    <span>48 Dishes</span>
+    <span>·</span>
+    <span>16 Recipes</span>
+  </div>
+</div>
+
+<!-- SEASON FILTER -->
+<div class="season-bar">
+  <span class="season-label">Filter:</span>
+  <button class="sbtn active" data-season="all" onclick="setSeason('all',this)">🗓 All Seasons</button>
+  <button class="sbtn" data-season="spring" onclick="setSeason('spring',this)">🌸 Spring</button>
+  <button class="sbtn" data-season="summer" onclick="setSeason('summer',this)">☀️ Summer</button>
+  <button class="sbtn" data-season="autumn" onclick="setSeason('autumn',this)">🍂 Autumn</button>
+  <button class="sbtn" data-season="winter" onclick="setSeason('winter',this)">❄️ Winter</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- LEFT MAP PANEL -->
+  <div class="map-panel">
+    <div class="panel-title">↑ Select a Region</div>
+    <div class="map-wrap">
+      <svg class="italy-map" viewBox="0 0 280 310" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Valle d'Aosta -->
+        <path id="mv" class="rp" fill="#2D6A4F"
+          d="M28,55 L62,42 L78,52 L73,78 L48,88 L28,76 Z"
+          onclick="pick('valle')"/>
+        <!-- Piemonte -->
+        <path id="mp" class="rp" fill="#8B2E2E"
+          d="M28,76 L48,88 L73,78 L90,96 L94,132 L78,158 L52,168 L22,150 L14,118 L18,94 Z"
+          onclick="pick('piemonte')"/>
+        <!-- Liguria -->
+        <path id="ml" class="rp" fill="#1B5E8A"
+          d="M52,168 L78,158 L94,132 L114,146 L118,162 L92,176 L68,186 L48,180 Z"
+          onclick="pick('liguria')"/>
+        <!-- Lombardia -->
+        <path id="mlb" class="rp" fill="#B07800"
+          d="M90,54 L130,40 L166,50 L176,76 L170,112 L140,126 L114,122 L94,132 L90,96 L73,78 L78,52 Z"
+          onclick="pick('lombardia')"/>
+        <!-- Trentino -->
+        <path id="mt" class="rp" fill="#3D6B45"
+          d="M130,40 L172,24 L216,30 L220,62 L200,76 L176,76 L166,50 Z"
+          onclick="pick('trentino')"/>
+        <!-- Veneto -->
+        <path id="mv2" class="rp" fill="#B84A22"
+          d="M176,76 L200,76 L220,62 L252,72 L256,102 L240,126 L216,136 L196,130 L176,116 L170,112 Z"
+          onclick="pick('veneto')"/>
+        <!-- Friuli -->
+        <path id="mf" class="rp" fill="#6A3575"
+          d="M240,126 L256,102 L270,96 L274,122 L264,146 L244,152 L224,140 L216,136 Z"
+          onclick="pick('friuli')"/>
+        <!-- Emilia-Romagna -->
+        <path id="me" class="rp" fill="#9B2335"
+          d="M114,122 L140,126 L170,112 L176,116 L196,130 L216,136 L224,140 L218,166 L194,182 L158,186 L128,182 L114,162 L114,146 L94,132 Z"
+          onclick="pick('emilia')"/>
+
+        <!-- Labels -->
+        <text x="46" y="66" font-size="5.5" fill="rgba(255,255,255,0.55)" text-anchor="middle" font-family="Lato,sans-serif">Valle</text>
+        <text x="54" y="122" font-size="6.5" fill="rgba(255,255,255,0.55)" text-anchor="middle" font-family="Lato,sans-serif">Piemonte</text>
+        <text x="82" y="168" font-size="5.5" fill="rgba(255,255,255,0.55)" text-anchor="middle" font-family="Lato,sans-serif">Liguria</text>
+        <text x="128" y="88" font-size="6.5" fill="rgba(255,255,255,0.55)" text-anchor="middle" font-family="Lato,sans-serif">Lombardia</text>
+        <text x="178" y="50" font-size="5.5" fill="rgba(255,255,255,0.55)" text-anchor="middle" font-family="Lato,sans-serif">Trentino</text>
+        <text x="215" y="102" font-size="6.5" fill="rgba(255,255,255,0.55)" text-anchor="middle" font-family="Lato,sans-serif">Veneto</text>
+        <text x="252" y="132" font-size="5" fill="rgba(255,255,255,0.55)" text-anchor="middle" font-family="Lato,sans-serif">Friuli</text>
+        <text x="164" y="156" font-size="6" fill="rgba(255,255,255,0.55)" text-anchor="middle" font-family="Lato,sans-serif">Emilia-Romagna</text>
+
+        <!-- North arrow -->
+        <polygon points="270,18 266,28 274,28" fill="rgba(212,160,23,0.5)"/>
+        <text x="270" y="16" font-size="7" fill="rgba(212,160,23,0.5)" text-anchor="middle" font-family="Lato,sans-serif" font-weight="700">N</text>
+      </svg>
+    </div>
+
+    <div class="rlist" id="rlist"></div>
+  </div>
+
+  <!-- RIGHT DETAIL PANEL -->
+  <div class="detail-panel" id="dp">
+    <div class="welcome" id="wel">
+      <div class="welcome-symbol">🗺️</div>
+      <h2>Explore Northern Italy</h2>
+      <p>Select any region on the map or from the list to uncover its seasonal ingredients, historic dishes, and traditional recipes.</p>
+      <div class="legend">
+        <div class="legend-item"><span style="color:#7ad49a">●</span> Spring</div>
+        <div class="legend-item"><span style="color:#f5c840">●</span> Summer</div>
+        <div class="legend-item"><span style="color:#f08878">●</span> Autumn</div>
+        <div class="legend-item"><span style="color:#90b8f0">●</span> Winter</div>
+        <div class="legend-item"><span style="color:var(--gold)">●</span> Year Round</div>
+      </div>
+    </div>
+    <div id="rc"></div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>Northern Italy · 8 Regions · Culinary Atlas</div>
+  <div class="footer-note">Use season filter above to highlight seasonal dishes &amp; ingredients</div>
+  <div class="coming-soon">🇮🇹 Southern Italy · Coming Soon</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
